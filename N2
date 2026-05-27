@@ -1,0 +1,65 @@
+using System;
+using System.IO;
+
+interface ILogger
+{
+    void Log(string message);
+}
+
+class ConsoleLogger : ILogger
+{
+    public void Log(string message)
+    {
+        Console.WriteLine("Лог в консоль: " + message);
+    }
+}
+
+class FileLogger : ILogger
+{
+    public void Log(string message)
+    {
+        File.AppendAllText("log.txt", "Лог в файл: " + message + "\n");
+        Console.WriteLine("Лог записан в файл");
+    }
+}
+
+class ServerLogger : ILogger
+{
+    public void Log(string message)
+    {
+        Console.WriteLine("Лог отправлен на сервер: " + message);
+    }
+}
+
+class LoggerFactory
+{
+    public static ILogger CreateLogger(string type)
+    {
+        if (type == "console")
+            return new ConsoleLogger();
+
+        if (type == "file")
+            return new FileLogger();
+
+        if (type == "server")
+            return new ServerLogger();
+
+        return null;
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        string type = Console.ReadLine();
+        string message = Console.ReadLine();
+
+        ILogger logger = LoggerFactory.CreateLogger(type);
+
+        if (logger != null)
+        {
+            logger.Log(message);
+        }
+    }
+}
