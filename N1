@@ -1,1 +1,130 @@
+using System;
 
+class ComplexNumber
+{
+    public double Real { get; }
+    public double Imagine { get; }
+
+    public ComplexNumber(double real, double imagine)
+    {
+        Real = real;
+        Imagine = imagine;
+    }
+
+    public static ComplexNumber operator +(ComplexNumber a, ComplexNumber b)
+    {
+        return new ComplexNumber(a.Real + b.Real, a.Imagine + b.Imagine);
+    }
+
+    public static ComplexNumber operator -(ComplexNumber a, ComplexNumber b)
+    {
+        return new ComplexNumber(a.Real - b.Real, a.Imagine - b.Imagine);
+    }
+
+    public static ComplexNumber operator *(ComplexNumber a, ComplexNumber b)
+    {
+        return new ComplexNumber(
+            a.Real * b.Real - a.Imagine * b.Imagine,
+            a.Real * b.Imagine + a.Imagine * b.Real
+        );
+    }
+
+    public static ComplexNumber operator /(ComplexNumber a, ComplexNumber b)
+    {
+        double d = b.Real * b.Real + b.Imagine * b.Imagine;
+
+        return new ComplexNumber(
+            (a.Real * b.Real + a.Imagine * b.Imagine) / d,
+            (a.Imagine * b.Real - a.Real * b.Imagine) / d
+        );
+    }
+
+    public static double operator +(ComplexNumber a)
+    {
+        return Math.Sqrt(a.Real * a.Real + a.Imagine * a.Imagine);
+    }
+
+    public static ComplexNumber operator -(ComplexNumber a)
+    {
+        return new ComplexNumber(a.Real, -a.Imagine);
+    }
+
+    public static bool operator ==(ComplexNumber a, ComplexNumber b)
+    {
+        return a.Real == b.Real && a.Imagine == b.Imagine;
+    }
+
+    public static bool operator !=(ComplexNumber a, ComplexNumber b)
+    {
+        return !(a == b);
+    }
+
+    public override bool Equals(object obj)
+    {
+        if (obj is ComplexNumber other)
+            return this == other;
+
+        return false;
+    }
+
+    public override int GetHashCode()
+    {
+        return Real.GetHashCode() + Imagine.GetHashCode();
+    }
+
+    public override string ToString()
+    {
+        if (Imagine == 0)
+            return Real.ToString();
+
+        if (Real == 0)
+            return Imagine + "i";
+
+        if (Imagine > 0)
+            return Real + " + " + Imagine + "i";
+
+        return Real + " - " + Math.Abs(Imagine) + "i";
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        double r1 = double.Parse(Console.ReadLine());
+        double i1 = double.Parse(Console.ReadLine());
+
+        string operation = Console.ReadLine();
+
+        ComplexNumber a = new ComplexNumber(r1, i1);
+
+        if (operation == "+u")
+        {
+            Console.WriteLine(+a);
+        }
+        else if (operation == "-u")
+        {
+            Console.WriteLine(-a);
+        }
+        else
+        {
+            double r2 = double.Parse(Console.ReadLine());
+            double i2 = double.Parse(Console.ReadLine());
+
+            ComplexNumber b = new ComplexNumber(r2, i2);
+
+            if (operation == "+")
+                Console.WriteLine(a + b);
+            else if (operation == "-")
+                Console.WriteLine(a - b);
+            else if (operation == "*")
+                Console.WriteLine(a * b);
+            else if (operation == "/")
+                Console.WriteLine(a / b);
+            else if (operation == "==")
+                Console.WriteLine(a == b);
+            else if (operation == "!=")
+                Console.WriteLine(a != b);
+        }
+    }
+}
