@@ -1,0 +1,66 @@
+using System;
+using System.Collections.Generic;
+
+class TreeNode
+{
+    public string Value { get; set; }
+    public List<TreeNode> Children { get; set; }
+
+    public TreeNode(string value)
+    {
+        Value = value;
+        Children = new List<TreeNode>();
+    }
+
+    public void Print(string indent = "", bool isLast = true)
+    {
+        Console.Write(indent);
+
+        if (isLast)
+        {
+            Console.Write("└── ");
+            indent += "    ";
+        }
+        else
+        {
+            Console.Write("├── ");
+            indent += "│   ";
+        }
+
+        Console.WriteLine(Value);
+
+        for (int i = 0; i < Children.Count; i++)
+        {
+            Children[i].Print(indent, i == Children.Count - 1);
+        }
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        TreeNode root = new TreeNode("Ствол дерева(главный узел)");
+
+        TreeNode child1 = new TreeNode("Ветка 1");
+        TreeNode child2 = new TreeNode("Ветка 2");
+        TreeNode child3 = new TreeNode("Ветка 3");
+
+        child1.Children.Add(new TreeNode("Лист 1.1"));
+        child1.Children.Add(new TreeNode("Лист 1.2"));
+
+        child2.Children.Add(new TreeNode("Лист 2.1"));
+
+        TreeNode child31 = new TreeNode("Ветка 3.1");
+        child31.Children.Add(new TreeNode("Лист 3.1.1"));
+        child31.Children.Add(new TreeNode("Лист 3.1.2"));
+
+        child3.Children.Add(child31);
+
+        root.Children.Add(child1);
+        root.Children.Add(child2);
+        root.Children.Add(child3);
+
+        root.Print();
+    }
+}
